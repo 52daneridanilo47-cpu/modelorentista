@@ -240,7 +240,7 @@ es: {
 },
 en: {
  sub:'Pension and capital calculator · v7.28 · 2026', credit:'Danilo Daneri Solano · Assistance: Claude (Anthropic)',
- intro:'Introduction (Word)', xlsx:'Auditable spreadsheet v7.28 (Spanish) ↓', home:'modelorentista.cl/en',
+ intro:'Read the Introduction', xlsx:'Auditable spreadsheet v7.28 (Spanish) ↓', home:'modelorentista.cl/en',
  t1:'My pension', t2:'The system', t3:'Stress tests', t4:'Formulas',
  miH:'How much would I receive under the Rentista Model?', miL:'Choose your group, enter your current pension and see what would change: how much you would receive each month and how much capital would be left for your family. It uses the same rules as the book and the auditable spreadsheet v7.28.',
  gLbl:'Your group', gCivil:'Civilian AFP retiree', gUnif:'Armed forces or police (CAPREDENA / DIPRECA)', gProf:'Teacher or Indigenous person', gNueve:'One of the nine forgotten groups',
@@ -302,7 +302,7 @@ function applyLang(){
  $$('[data-i]').forEach(e=>{const v=t[e.dataset.i]; if(typeof v==='string') e.innerHTML=v;});
  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
  $('#lnkHome').href=L==='es'?'https://modelorentista.cl/':'https://modelorentista.cl/en/';
- $('#lnkIntro').href=L==='es'?'introduccion.html':'https://modelorentista.cl/en/material/The_Rentista_Model_Introduction.docx';
+ $('#lnkIntro').href=L==='es'?'introduccion.html':'https://modelorentista.cl/en/introduction.html';
  $('#forBody').innerHTML=t.forBody;
  renderStatic(); render();
 }
