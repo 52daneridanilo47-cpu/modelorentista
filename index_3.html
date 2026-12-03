@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo Rentista — Calculadora de pensiones y capital · v7.28</title>
+<meta name="description" content="Calcula cuánto recibirías con el Modelo Rentista y cuánto capital queda para tu familia. Reglas del libro y de la calculadora auditable v7.28.">
+<meta property="og:title" content="Modelo Rentista — Calculadora de pensiones y capital">
+<meta property="og:description" content="¿Cuánto recibirías con el modelo y cuánto queda para tu familia? Pruébalo en un minuto.">
+<meta property="og:image" content="https://modelorentista.cl/imagenes/portada-concepto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0f;--bg2:#111519;--bg3:#181e24;--border:#1e2a34;--gold:#c8a96e;--blue:#4a9eca;--green:#6dbf8a;--red:#e05c5c;--warn:#e0a44a;--text:#d4dde6;--text2:#8a9fb0;--text3:#55697a;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+a{color:var(--blue)}
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:26px 40px 20px;position:relative}
+.header:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,169,110,.06),transparent 60%);pointer-events:none}
+.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;position:relative}
+.title{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-.5px;line-height:1.05}
+.subtitle{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2);margin-top:10px}
+.credit{font-size:13px;color:var(--text3);margin-top:6px}
+.hlinks{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hlinks a,.lang button{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--gold);border:1px solid var(--gold);padding:7px 11px;background:transparent;cursor:pointer}
+.lang{display:flex}.lang button{color:var(--text2);border-color:var(--border)}.lang button.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.tabs{display:flex;gap:4px;padding:0 40px;border-bottom:1px solid var(--border);background:var(--bg2);overflow-x:auto}
+.tabs button{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;padding:16px 16px 14px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+main{max-width:1240px;margin:0 auto;padding:30px 40px 50px}
+.pane{display:none}.pane.on{display:block}
+h2{font-family:var(--serif);font-size:25px;color:#e8edf2;margin-bottom:6px}
+.lead{color:var(--text2);margin-bottom:22px;max-width:820px}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}.grid>*{min-width:0}table{display:block;overflow-x:auto}
+.panel{background:var(--bg2);border:1px solid var(--border);padding:22px}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
+.panel>.lbl:first-child{margin-top:0}
+select,input[type=number]{width:100%;background:var(--bg3);color:var(--text);border:1px solid var(--border);padding:10px 12px;font:inherit;font-size:15px}
+select:focus,input:focus{outline:1px solid var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px}
+.seg{display:flex;border:1px solid var(--border)}.seg button{flex:1;background:var(--bg3);color:var(--text2);border:none;padding:9px 6px;font:inherit;font-size:13px;cursor:pointer}.seg button.on{background:var(--gold);color:var(--bg);font-weight:600}
+.hint{font-size:12.5px;color:var(--text3);margin-top:6px;line-height:1.45}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--blue);padding:18px}
+.card.g{border-top-color:var(--gold)}.card.v{border-top-color:var(--green)}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2)}
+.card .n{font-family:var(--serif);font-size:30px;font-weight:700;margin:6px 0 2px;color:var(--blue)}
+.card.g .n{color:var(--gold)}.card.v .n{color:var(--green)}
+.card .s{font-size:13px;color:var(--text2)}
+.big{margin-top:14px;background:linear-gradient(135deg,rgba(109,191,138,.10),rgba(109,191,138,.02));border:1px solid #2c5a3d;padding:20px 22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.big .n{font-family:var(--serif);font-size:40px;font-weight:900;color:var(--green);line-height:1}
+.big .t{flex:1;min-width:260px;color:var(--text);font-size:14.5px}
+.bars{margin-top:20px}
+.bar{display:grid;grid-template-columns:150px 1fr 120px;gap:12px;align-items:center;margin:8px 0;font-size:13.5px}
+.bar .tr{height:12px;background:var(--bg3);position:relative}
+.bar .fl{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bar .v{text-align:right;font-family:var(--mono);font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);font-weight:500}
+td.r,th.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+tr.tot td{color:var(--gold);font-weight:600;border-top:1px solid var(--gold)}
+.note{margin-top:18px;border-left:3px solid var(--gold);background:var(--bg2);padding:14px 18px;color:var(--text2);font-size:13.5px}
+.note b{color:var(--text)}
+.formula{font-family:var(--mono);color:var(--gold);font-size:15px;margin:8px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+footer{border-top:1px solid var(--border);padding:22px 40px;font-family:var(--mono);font-size:11.5px;letter-spacing:.8px;color:var(--text3);line-height:1.8}
+@media(max-width:900px){.header{padding:20px 18px}.tabs{padding:0 10px}main{padding:22px 16px 40px}.grid{grid-template-columns:1fr}.cards,.scen{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 100px}.title{font-size:27px}footer{padding:20px 16px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="htop"><div>
+<div class="title">MODELO RENTISTA</div>
+<div class="subtitle" data-i="sub"></div>
+<div class="credit" data-i="credit"></div></div>
+<div class="hlinks"><div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+<a id="lnkIntro" href="introduccion.html" data-i="intro"></a><a href="Modelo_Rentista_Calculadora_Auditable_v7.28.xlsx" download data-i="xlsx"></a><a id="lnkHome" href="https://modelorentista.cl/" data-i="home"></a></div></div></header>
+<nav class="tabs" role="tablist"><button data-t="mi" class="on" data-i="t1"></button><button data-t="sis" data-i="t2"></button><button data-t="est" data-i="t3"></button><button data-t="for" data-i="t4"></button></nav>
+<main>
+<section class="pane on" id="p-mi">
+<h2 data-i="miH"></h2><p class="lead" data-i="miL"></p>
+<div class="grid"><div class="panel">
+<div class="lbl" data-i="gLbl"></div>
+<select id="grupo"><option value="civil" data-i="gCivil"></option><option value="uniformado" data-i="gUnif"></option><option value="profesor" data-i="gProf"></option><option value="nueve" data-i="gNueve"></option></select>
+<div class="hint" id="gHint"></div>
+<div id="modoBox"><div class="lbl" data-i="mLbl"></div><div class="seg" id="modo"><button data-m="pension" class="on" data-i="mPen"></button><button data-m="capital" data-i="mCap"></button></div></div>
+<div class="lbl" id="montoLbl"></div>
+<input type="number" id="monto" min="0" step="1000" inputmode="numeric"><input type="range" id="montoR">
+<div class="hint" id="montoHint"></div>
+<div id="edadBox"><div class="lbl" data-i="eLbl"></div><div class="seg" id="edad"><button data-e="0" class="on" data-i="e1"></button><button data-e="1" data-i="e2"></button></div></div>
+<div class="lbl" data-i="hLbl"></div><input type="number" id="hijos" min="0" max="15" step="1" value="0"><div class="hint" data-i="hHint"></div>
+</div>
+<div>
+<div class="cards">
+<div class="card"><div class="k" data-i="cHoy"></div><div class="n" id="vHoy"></div><div class="s" id="sHoy"></div></div>
+<div class="card g"><div class="k" data-i="cMod"></div><div class="n" id="vMod"></div><div class="s" id="sMod"></div></div>
+<div class="card v"><div class="k" data-i="cDif"></div><div class="n" id="vDif"></div><div class="s" data-i="cDifS"></div></div>
+</div>
+<div class="big"><div><div class="card" style="all:unset"><div class="k" style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2)" data-i="cFam"></div></div><div class="n" id="vFam"></div></div><div class="t" id="tFam"></div></div>
+<div class="bars" id="bars"></div>
+<table id="tDes"></table>
+<div class="note" id="nCaso"></div>
+</div></div>
+<div class="note" data-i="miNota"></div>
+</section>
+<section class="pane" id="p-sis"><h2 data-i="sisH"></h2><p class="lead" data-i="sisL"></p>
+<table id="tGrupos"></table><div class="note" data-i="sisNota"></div>
+<h2 style="margin-top:34px" data-i="escH"></h2><p class="lead" data-i="escL"></p>
+<div class="scen" id="scen"></div>
+<h2 style="margin-top:34px" data-i="fisH"></h2><p class="lead" data-i="fisL"></p>
+<table id="tFis"></table><div class="note" data-i="fisNota"></div></section>
+<section class="pane" id="p-est"><h2 data-i="estH"></h2><p class="lead" data-i="estL"></p><table id="tEst"></table><div class="note" data-i="estNota"></div></section>
+<section class="pane" id="p-for"><h2 data-i="forH"></h2><div id="forBody"></div></section>
+</main>
+<footer data-i="foot"></footer>
+<script>
+// Reglas del Modelo Rentista (libro nov. 2026 y calculadora auditable v7.28)
+const R = {
+  PISO: 539000,            // Piso de Dignidad mensual
+  PGU_6574: 231732,        // PGU máxima, 65 a 74 años (feb. 2026)
+  PGU_75: 250275,          // PGU máxima, 75 años o más (desde sept. 2026)
+  PGU_FULL_HASTA: 789139,  // PGU completa con pensión base hasta este monto
+  PGU_CERO_EN: 1252602,    // PGU decrece linealmente hasta cero en este monto
+  BINV_ANUAL: 81257,       // Bono de Invierno 2026
+  BINV_TOPE: 231440,       // Hoy: solo con pensión base hasta este monto
+  FACTOR_RV: 216.91985,       // Capital que respalda la pensión AFP como renta vitalicia (≈ pensión × 216,92)
+  X240: 240,               // Regla ×240
+  FORT: 0.34,              // Fortalecimiento ×1,34 (primera generación), acreditado en 10 años
+  BHIJO: 970200,           // Bono por Hijo 2026, valor por hijo (capital)
+  TRAMOS: [[700000, 400000], [1000000, 350000], [Infinity, 300000]]
+};
+R.BINV_MES = R.BINV_ANUAL / 12;
+R.BINV_CAP = R.BINV_MES * R.X240;
+
+function pgu(base, edad75) {
+  const max = edad75 ? R.PGU_75 : R.PGU_6574;
+  if (base <= R.PGU_FULL_HASTA) return max;
+  if (base >= R.PGU_CERO_EN) return 0;
+  return max * (R.PGU_CERO_EN - base) / (R.PGU_CERO_EN - R.PGU_FULL_HASTA);
+}
+function tramo(p) { for (const [lim, t] of R.TRAMOS) if (p < lim) return t; }
+
+/* inp: {grupo:'civil'|'uniformado'|'profesor'|'nueve', modo:'pension'|'capital', monto, edad75, hijos} */
+function calcular(inp) {
+  const o = { grupo: inp.grupo };
+  const hijos = Math.max(0, Math.floor(inp.hijos || 0));
+  o.bhijoCap = hijos * R.BHIJO;
+  o.bhijoMes = o.bhijoCap / R.X240;
+  if (inp.grupo === 'uniformado') {
+    const P = inp.monto;
+    o.base = P; o.pgu = 0; o.binvHoy = 0;
+    o.hoy = P;
+    o.propio = 0; o.propioMes = 0;
+    o.aporteHered = P * R.X240; o.aporteVuelve = 0;
+    o.afjMes = P + R.BINV_MES + o.bhijoMes;
+    o.tipo = 'uniformado';
+  } else {
+    const propio = inp.modo === 'capital' ? inp.monto : inp.monto * R.FACTOR_RV;
+    const P = inp.modo === 'capital' ? propio / R.FACTOR_RV : inp.monto; // pensión AFP (renta vitalicia)
+    o.base = P; o.pgu = pgu(P, inp.edad75);
+    o.binvHoy = P <= R.BINV_TOPE ? R.BINV_MES : 0;
+    o.hoy = P + o.pgu + o.binvHoy;
+    o.propio = propio; o.propioMes = propio / R.X240;
+    if (inp.grupo === 'profesor') {
+      o.tipo = 'profesor';
+      o.aporteHered = 400000 * R.X240; o.aporteVuelve = 0;
+      o.afjMes = o.propioMes + 400000;
+    } else if (inp.grupo === 'nueve' || P <= R.PISO) {
+      o.tipo = 'bajo';
+      const falta = R.PISO - o.pgu;                    // la AFJ completa hasta el piso, después de la PGU
+      o.aporteHered = Math.max(0, falta * R.X240 - propio); o.aporteVuelve = 0;
+      o.afjMes = Math.max(o.propioMes, falta);
+    } else {
+      o.tipo = 'sobre'; o.tramo = tramo(P);
+      o.aporteHered = 0; o.aporteVuelve = o.tramo * R.X240;  // vuelve a la AFJ al fallecer, reajustado por IPC
+      o.afjMes = o.propioMes + o.tramo;
+    }
+    o.afjMes += R.BINV_MES + o.bhijoMes;
+  }
+  o.binvCap = R.BINV_CAP;
+  o.fort = R.FORT * (o.aporteHered + o.aporteVuelve);  // sobre el aporte de la AFJ (sin bonos)
+  o.modelo = o.afjMes + o.pgu;
+  o.dif = o.modelo - o.hoy;
+  o.herencia = o.propio + o.aporteHered + o.binvCap + o.bhijoCap;          // año 0
+  o.herenciaFort = o.herencia + o.fort;                                  // con el fortalecimiento de la 1.ª generación
+  return o;
+}
+if (typeof module !== 'undefined') module.exports = { R, calcular, pgu, tramo };
+
+const T = {
+es: {
+ sub:'Calculadora de pensiones y capital · v7.28 · 2026', credit:'Danilo Daneri Solano · Asistencia: Claude (Anthropic)',
+ intro:'Leer la Introducción', xlsx:'Planilla auditable v7.28 ↓', home:'modelorentista.cl',
+ t1:'Mi pensión', t2:'El sistema', t3:'Pruebas de estrés', t4:'Fórmulas',
+ miH:'¿Cuánto recibiría con el Modelo Rentista?', miL:'Elige tu grupo, pon tu pensión de hoy y mira qué cambiaría: cuánto recibirías cada mes y cuánto capital quedaría para tu familia. Usa las mismas reglas del libro y de la planilla auditable v7.28.',
+ gLbl:'Tu grupo', gCivil:'Jubilado civil AFP', gUnif:'Uniformado (CAPREDENA / DIPRECA)', gProf:'Profesor o pueblo originario', gNueve:'Uno de los nueve grupos olvidados',
+ gHint:{civil:'Bajo el piso de $539.000 la AFJ completa hasta el piso y ese aporte se hereda. Sobre el piso suma un tramo fijo que vuelve a la AFJ al fallecer.',uniformado:'La AFJ asume toda tu pensión como capital a tu nombre (pensión × 240), que se hereda.',profesor:'La AFJ suma $400.000 al mes como capital heredable ($96 millones), sin devolución.',nueve:'Pescadores, pirquineros, temporeros, feriantes, recolectoras de orilla, trabajadoras de casa particular, cuidadoras, transportistas e independientes. La AFJ completa hasta el piso y ese aporte se hereda.'},
+ mLbl:'¿Qué dato tienes?', mPen:'Mi pensión AFP', mCap:'Mi saldo ahorrado',
+ montoPen:'Pensión AFP mensual (sin PGU)', montoCap:'Saldo ahorrado en tu AFP', montoUnif:'Pensión mensual CAPREDENA / DIPRECA',
+ hintPen:'Tu pensión de la AFP sola, sin PGU ni bonos.', hintCap:'El saldo que aparece en tu cartola de la AFP.', hintUnif:'Tu pensión actual de la caja.',
+ eLbl:'Edad', e1:'65 a 74 años', e2:'75 años o más',
+ hLbl:'Hijos nacidos vivos (mujeres)', hHint:'Para el Bono por Hijo. Si no corresponde, deja 0.',
+ cHoy:'Hoy recibes', cMod:'Con el Modelo Rentista', cDif:'Diferencia al mes', cDifS:'Reajustada siempre por IPC',
+ sHoy:(o)=> o.grupo==='uniformado'?'Pensión de la caja':'Pensión AFP + PGU'+(o.binvHoy?' + Bono de Invierno':''),
+ sMod:(o)=> o.pgu? 'Pago de la AFJ + PGU del Estado':'Pago de la AFJ',
+ cFam:'Capital para tu familia',
+ tFam:(o,f)=> `Es el capital a tu nombre en la AFJ que pasa a tus herederos: tu ahorro, el aporte heredable de la AFJ y los bonos convertidos en capital. Si eres de la primera generación, el fortalecimiento ×1,34 suma ${f.m(o.fort)} más en diez años, también de tu familia.`+(o.aporteVuelve?` Los ${f.m(o.aporteVuelve)} del tramo vuelven a la AFJ al fallecer, reajustados por IPC y sin interés real.`:''),
+ bHoy:'Hoy', bMod:'Con el modelo',
+ thConcepto:'De dónde sale', thMes:'Al mes', thCap:'Capital', thDest:'Al fallecer',
+ rPropio:'Tu ahorro (capital propio ÷ 240)', rUnif:'Tu pensión, ahora como capital AFJ', rProf:'Aporte de la AFJ: +$400.000', rBajo:'Aporte de la AFJ hasta el piso', rTramo:(t)=>`Tramo sobre el piso: +${t}`, rBinv:'Bono de Invierno, como capital', rBhijo:'Bono por Hijo, como capital', rPgu:'PGU, que sigue pagando el Estado', rFort:'Fortalecimiento ×1,34 (primera generación, en 10 años)', rTot:'Total al mes',
+ dHer:'Se hereda', dVuelve:'Vuelve a la AFJ con IPC', dEstado:'—', dFort:'Se hereda',
+ caso:{bajo:'<b>Bajo el piso.</b> Tu pensión AFP no llega a $539.000, así que la AFJ completa lo que falta hasta el piso después de la PGU. Ese aporte no se devuelve: es reparación y queda para tu familia.',sobre:(o,f)=>`<b>Sobre el piso, tramo de +${f.p(o.tramo)}.</b> Vives del rendimiento de tu capital propio (capital ÷ 240, sin consumirlo) más el tramo. El capital del tramo (${f.m(o.aporteVuelve)}) vuelve a la AFJ al fallecer, reajustado por IPC y sin interés real; tu capital propio, los bonos y el fortalecimiento quedan para tu familia.`,uniformado:'<b>Uniformado.</b> La AFJ asume toda tu pensión como capital a tu nombre: tu ingreso casi no cambia, pero ese capital ya no se pierde al fallecer; pasa a tu familia. Los uniformados no reciben PGU.',profesor:'<b>Profesor o pueblo originario.</b> La AFJ suma $400.000 al mes como capital heredable, sin devolución, además de tu propio ahorro y la PGU.'},
+ miNota:'<b>Cómo leer el resultado.</b> «Hoy» usa la pensión AFP como renta vitalicia, la PGU de febrero de 2026 (completa hasta una pensión base de $789.139 y decreciente hasta cero en $1.252.602) y el Bono de Invierno ($81.257 al año, solo con pensión base de hasta $231.440). «Con el modelo» es el pago de la AFJ más la PGU, que el Estado sigue pagando. Tu capital propio se estima como el que respalda hoy tu pensión AFP (≈ 216,9 veces la pensión mensual); con el modelo no se consume, por eso paga capital ÷ 240. No incluye aguinaldos, BAC ni CEV, que se pagan igual con y sin modelo, ni la exclusión de la PGU para el 10 % más rico. Es una propuesta en discusión y un orden de magnitud, no una liquidación: cada caso real requiere cálculo individual. Cifras en pesos de 2026.',
+ sisH:'El capital que pone en marcha el sistema', sisL:'Los grupos que entran a la AFJ desde el primer día, con las cifras del capítulo 11 del libro y de la planilla auditable v7.28. Billones de pesos de 2026.',
+ thGrupo:'Grupo', thPers:'Personas', thPorP:'Por persona', thTot:'Total ($ bill.)',
+ grupos:[['Uniformados (CAPREDENA / DIPRECA)','176.536','$321,6 M',56.8],['Profesores (aporte heredable)','200.000','$96,0 M',19.2],['Pueblos originarios (aporte heredable)','100.000','$96,0 M',9.6],['Civiles AFP bajo el piso (complemento heredable)','804.385','$73,7 M o $51,7 M',52.1],['Civiles AFP sobre el piso (tramo, vuelve con IPC)','297.000','$89,4 M (promedio)',26.6],['Nueve grupos olvidados (complemento sobre la PGU)','456.100','≈ $73,7 M',33.6],['Bonos de todos los grupos (Invierno y por Hijo)','—','—',6.1]],
+ gTot:'Capital que origina la AFJ', gProp:'Capital propio AFP que se traspasa (no se crea)',
+ sisNota:'Las partidas pueden diferir del total por redondeo: la suma sin redondear de la planilla es $203,953 billones. El capital propio de los civiles ($45,6 billones) ya existe en las AFP y solo cambia de administrador al jubilar.',
+ escH:'Treinta años, tres escenarios', escL:'Resultados de la planilla auditable v7.28. «Rojo» significa reserva bajo el 10 % del fondo: es una alerta, las pensiones se siguen pagando. Solo el «apoyo extraordinario del Estado» significa que falta plata.',
+ escN:['Escenario del autor','Costos prudentes','El Diablo con defensas'], escD:['Supuestos del autor.','Costos más altos y supuestos más duros.','La prueba más dura, con las defensas activas.'],
+ kRes:'Reserva año 30', kRoj:'Años en rojo', kApo:'Apoyo del Estado', kIng:'Ingresos por cada $100 de pagos, año 30', noReq:'No requiere',
+ fisH:'¿El Bono se compensa?', fisL:'El Bono Soberano es un aporte: no se devuelve, se compensa. Esta es la cuenta del Fisco a 30 años en el escenario del autor (billones de pesos de 2026).',
+ fis:[['Bono Soberano (aporte, $20,6 bill. al año por 10 años, con IPC)',-206.0],['Impuesto que va a las Acciones Espejo',-47.0],['Intereses que el Fisco paga a la AFJ',-39.6],['Ahorros e ingresos del Fisco gracias al modelo',150.6]],
+ fisC:[['Ahorros e ingresos del Fisco frente al Bono','73 %'],['Más el oro de la AFJ','80 %'],['Más el alivio a las familias','102 %']],
+ fisNota:'Es una comparación con el aporte inicial, no una devolución. El libro suma además una pata social que no está en esta cuenta: el valor de la tranquilidad (WELLBY). El detalle está en los capítulos 13 y 17.',
+ estH:'¿Y si las cosas salen mal?', estL:'Pruebas de la planilla auditable v7.28 que el libro presenta en el capítulo 17.',
+ thPrueba:'Prueba', thRes:'Resultado',
+ est:[['Rendimiento real promedio de 3,2 %','Cero años en rojo. Las pensiones se pagan los 30 años.'],['Rendimiento real promedio de 2,3 %','Tres años en rojo. Las pensiones se pagan los 30 años.'],['Dos años seguidos con −20 % (escenario del autor)','La reserva baja a $56,4 billones el año 30: unos $24 por cada $100 creados.'],['Dos años seguidos con −20 % (costos prudentes)','La reserva baja a $9,8 billones el año 30.'],['La combinación más exigente','La reserva se agota y el Estado tendría que poner $40,7 billones en 30 años.']],
+ estNota:'<b>Las pensiones se pagan siempre.</b> Antes de llegar a un apoyo del Estado actúan las defensas que la planilla ya aplica: se suspenden los tramos nuevos si la reserva queda bajo el 15 % del fondo, el crédito nuevo no puede pasar sus límites y sube la parte del impuesto que va a la reserva. En crisis extraordinarias, como en cualquier sistema, el Estado responde.',
+ forH:'Las reglas, a la vista',
+ forBody:`<div class="note"><b>Regla ×240.</b><div class="formula">Capital = Pensión × 240 &nbsp;·&nbsp; Pensión = Capital × 5 % ÷ 12</div>Con un rendimiento real de diseño de 5 % al año, cada $240 de capital pagan $1 al mes sin consumir el capital, que queda para la familia.</div>
+<div class="note"><b>Piso de Dignidad: $539.000 al mes.</b> Incluye la PGU, que sigue pagando el Estado. Bajo el piso la AFJ completa hasta $539.000: (539.000 − PGU) × 240 − capital propio. Ese aporte se hereda.</div>
+<div class="note"><b>Tramos sobre el piso.</b> Pensión AFP de $539.001 a $699.999: +$400.000. De $700.000 a $999.999: +$350.000. De $1.000.000 o más: +$300.000. El capital del tramo (tramo × 240) vuelve a la AFJ al fallecer, reajustado por IPC y sin interés real.</div>
+<div class="note"><b>Grupos de reparación.</b> Uniformados: capital = pensión × 240, heredable. Profesores y pueblos originarios: +$400.000 al mes ($96 millones), heredable. Nueve grupos olvidados: complemento hasta el piso, heredable.</div>
+<div class="note"><b>Bonos como capital.</b> Bono de Invierno: $81.257 ÷ 12 × 240 = $1,6 millones para cada jubilado de la AFJ. Bono por Hijo: $970.200 por hijo. Los dos se suman al fondo al ingresar y se heredan.</div>
+<div class="note"><b>Fortalecimiento ×1,34.</b> La primera generación recibe un 34 % extra sobre el aporte de la AFJ, acreditado en diez años. No cambia la pensión; es capital de la familia.</div>
+<div class="note"><b>Regla 45/30/25.</b> De cada $100 del fondo: 45 para créditos (B1), 30 para corregir lagunas (B2) y 25 de reserva (B3). La pensión se reajusta todos los años por IPC.</div>`,
+ foot:'v7.28 · Danilo Daneri Solano · Santiago de Chile, 2026 · Asistencia: Claude (Anthropic) · El debate es bienvenido. La carpeta de evidencia está abierta. · contacto@modelorentista.cl'
+},
+en: {
+ sub:'Pension and capital calculator · v7.28 · 2026', credit:'Danilo Daneri Solano · Assistance: Claude (Anthropic)',
+ intro:'Introduction (Word)', xlsx:'Auditable spreadsheet v7.28 (Spanish) ↓', home:'modelorentista.cl/en',
+ t1:'My pension', t2:'The system', t3:'Stress tests', t4:'Formulas',
+ miH:'How much would I receive under the Rentista Model?', miL:'Choose your group, enter your current pension and see what would change: how much you would receive each month and how much capital would be left for your family. It uses the same rules as the book and the auditable spreadsheet v7.28.',
+ gLbl:'Your group', gCivil:'Civilian AFP retiree', gUnif:'Armed forces or police (CAPREDENA / DIPRECA)', gProf:'Teacher or Indigenous person', gNueve:'One of the nine forgotten groups',
+ gHint:{civil:'Below the CLP 539,000 floor, the AFJ tops you up to the floor and that contribution is inherited. Above the floor, it adds a fixed bracket that returns to the AFJ at death.',uniformado:'The AFJ takes on your whole pension as capital in your name (pension × 240), which is inherited.',profesor:'The AFJ adds CLP 400,000 a month as inheritable capital (CLP 96 million), with no repayment.',nueve:'Fishers, small-scale miners, seasonal farmworkers, street-market vendors, shore gatherers, domestic workers, caregivers, transport workers and the self-employed. The AFJ tops you up to the floor and that contribution is inherited.'},
+ mLbl:'What do you know?', mPen:'My AFP pension', mCap:'My savings balance',
+ montoPen:'Monthly AFP pension (without PGU)', montoCap:'Savings balance in your AFP', montoUnif:'Monthly CAPREDENA / DIPRECA pension',
+ hintPen:'Your AFP pension alone, without PGU or bonuses.', hintCap:'The balance shown on your AFP statement.', hintUnif:'Your current pension from the fund.',
+ eLbl:'Age', e1:'65 to 74', e2:'75 or older',
+ hLbl:'Children born alive (women)', hHint:'For the Child Bonus. If it does not apply, leave 0.',
+ cHoy:'You receive today', cMod:'With the Rentista Model', cDif:'Monthly difference', cDifS:'Always adjusted by CPI',
+ sHoy:(o)=> o.grupo==='uniformado'?'Pension from the fund':'AFP pension + PGU'+(o.binvHoy?' + Winter Bonus':''),
+ sMod:(o)=> o.pgu?'AFJ payment + State PGU':'AFJ payment',
+ cFam:'Capital for your family',
+ tFam:(o,f)=> `This is the capital in your name at the AFJ that passes to your heirs: your savings, the AFJ's inheritable contribution and the bonuses turned into capital. If you belong to the first generation, the ×1.34 strengthening adds ${f.m(o.fort)} more over ten years, also for your family.`+(o.aporteVuelve?` The ${f.m(o.aporteVuelve)} of the bracket returns to the AFJ at death, CPI-adjusted and with no real interest.`:''),
+ bHoy:'Today', bMod:'With the model',
+ thConcepto:'Where it comes from', thMes:'Per month', thCap:'Capital', thDest:'At death',
+ rPropio:'Your savings (own capital ÷ 240)', rUnif:'Your pension, now as AFJ capital', rProf:'AFJ contribution: +CLP 400,000', rBajo:'AFJ contribution up to the floor', rTramo:(t)=>`Bracket above the floor: +${t}`, rBinv:'Winter Bonus, as capital', rBhijo:'Child Bonus, as capital', rPgu:'PGU, still paid by the State', rFort:'×1.34 strengthening (first generation, over 10 years)', rTot:'Total per month',
+ dHer:'Inherited', dVuelve:'Returns to the AFJ with CPI', dEstado:'—', dFort:'Inherited',
+ caso:{bajo:'<b>Below the floor.</b> Your AFP pension does not reach CLP 539,000, so the AFJ tops you up to the floor after the PGU. That contribution is not repaid: it is redress, and it stays with your family.',sobre:(o,f)=>`<b>Above the floor, bracket of +${f.p(o.tramo)}.</b> You live off the return on your own capital (capital ÷ 240, without using it up) plus the bracket. The bracket capital (${f.m(o.aporteVuelve)}) returns to the AFJ at death, CPI-adjusted and with no real interest; your own capital, the bonuses and the strengthening stay with your family.`,uniformado:'<b>Armed forces or police.</b> The AFJ takes on your whole pension as capital in your name: your income barely changes, but that capital is no longer lost at death; it passes to your family. Armed forces and police retirees do not receive the PGU.',profesor:'<b>Teacher or Indigenous person.</b> The AFJ adds CLP 400,000 a month as inheritable capital, with no repayment, on top of your own savings and the PGU.'},
+ miNota:'<b>How to read the result.</b> "Today" uses the AFP pension as a life annuity, the February 2026 PGU (Chile\'s universal guaranteed pension: full up to a base pension of CLP 789,139, falling to zero at CLP 1,252,602) and the Winter Bonus (CLP 81,257 a year, only with a base pension up to CLP 231,440). "With the model" is the AFJ payment plus the PGU, which the State keeps paying. Your own capital is estimated as the capital that backs your AFP pension today (≈ 216.9 times the monthly pension); under the model it is not used up, so it pays capital ÷ 240. It excludes year-end bonuses, the BAC and the CEV, which are paid the same with or without the model, and the PGU exclusion for the richest 10%. This is a proposal under discussion and an order of magnitude, not a settlement: each real case needs an individual calculation. Figures in 2026 Chilean pesos (CLP).',
+ sisH:'The capital that starts the system', sisL:'The groups that join the AFJ from day one, with the figures from Chapter 11 of the book and the auditable spreadsheet v7.28. CLP trillion, 2026 pesos.',
+ thGrupo:'Group', thPers:'People', thPorP:'Per person', thTot:'Total (CLP tn)',
+ grupos:[['Armed forces and police (CAPREDENA / DIPRECA)','176,536','CLP 321.6 M',56.8],['Teachers (inheritable contribution)','200,000','CLP 96.0 M',19.2],['Indigenous peoples (inheritable contribution)','100,000','CLP 96.0 M',9.6],['Civilian AFP retirees below the floor (inheritable top-up)','804,385','CLP 73.7 M or 51.7 M',52.1],['Civilian AFP retirees above the floor (bracket, returns with CPI)','297,000','CLP 89.4 M (average)',26.6],['Nine forgotten groups (top-up over the PGU)','456,100','≈ CLP 73.7 M',33.6],['Bonuses for all groups (Winter and Child)','—','—',6.1]],
+ gTot:'Capital originated by the AFJ', gProp:'Own AFP capital transferred (not created)',
+ sisNota:'The items may not add up to the total due to rounding: the unrounded sum in the spreadsheet is CLP 203.953 trillion. Civilian retirees\' own capital (CLP 45.6 trillion) already exists in the AFPs and only changes manager at retirement.',
+ escH:'Thirty years, three scenarios', escL:'Results from the auditable spreadsheet v7.28. "Red" means the reserve falls below 10% of the fund: it is an alert, and pensions are still paid. Only "extraordinary State support" means money is short.',
+ escN:['Author\'s scenario','Prudent costs','The Devil with defenses'], escD:['The author\'s assumptions.','Higher costs and tougher assumptions.','The toughest test, with the defenses on.'],
+ kRes:'Reserve, year 30', kRoj:'Years in red', kApo:'State support', kIng:'Income per CLP 100 of payments, year 30', noReq:'Not needed',
+ fisH:'Is the Bond offset?', fisL:'The Sovereign Capitalization Bond is a contribution: it is not repaid, it is offset. This is the Treasury\'s account over 30 years in the author\'s scenario (CLP trillion, 2026 pesos).',
+ fis:[['Sovereign Bond (contribution, CLP 20.6 tn a year for 10 years, with CPI)',-206.0],['Tax that goes to the Mirror Shares',-47.0],['Interest the Treasury pays the AFJ',-39.6],['Treasury savings and revenue thanks to the model',150.6]],
+ fisC:[['Treasury savings and revenue against the Bond','73%'],['Plus the AFJ\'s gold','80%'],['Plus the relief to families','102%']],
+ fisNota:'This is a comparison with the initial contribution, not a repayment. The book also adds a social leg that is not in this account: the value of peace of mind (WELLBY). The details are in Chapters 13 and 17.',
+ estH:'What if things go wrong?', estL:'Tests from the auditable spreadsheet v7.28 that the book presents in Chapter 17.',
+ thPrueba:'Test', thRes:'Result',
+ est:[['Average real return of 3.2%','Zero years in red. Pensions are paid for all 30 years.'],['Average real return of 2.3%','Three years in red. Pensions are paid for all 30 years.'],['Two years in a row at −20% (author\'s scenario)','The reserve falls to CLP 56.4 trillion in year 30: about CLP 24 for every CLP 100 created.'],['Two years in a row at −20% (prudent costs)','The reserve falls to CLP 9.8 trillion in year 30.'],['The most demanding combination','The reserve runs out and the State would have to put in CLP 40.7 trillion over 30 years.']],
+ estNota:'<b>Pensions are always paid.</b> Before any State support is needed, the defenses the spreadsheet already applies kick in: new brackets are suspended if the reserve falls below 15% of the fund, new credit cannot exceed its limits and the share of tax that goes to the reserve rises. In extraordinary crises, as with any system, the State steps in.',
+ forH:'The rules, in plain sight',
+ forBody:`<div class="note"><b>The ×240 rule.</b><div class="formula">Capital = Pension × 240 &nbsp;·&nbsp; Pension = Capital × 5% ÷ 12</div>With a 5% real design return a year, every CLP 240 of capital pays CLP 1 a month without using up the capital, which stays with the family.</div>
+<div class="note"><b>Dignity Floor: CLP 539,000 a month.</b> It includes the PGU, which the State keeps paying. Below the floor, the AFJ tops you up to CLP 539,000: (539,000 − PGU) × 240 − own capital. That contribution is inherited.</div>
+<div class="note"><b>Brackets above the floor.</b> AFP pension of CLP 539,001 to 699,999: +CLP 400,000. CLP 700,000 to 999,999: +CLP 350,000. CLP 1,000,000 or more: +CLP 300,000. The bracket capital (bracket × 240) returns to the AFJ at death, CPI-adjusted and with no real interest.</div>
+<div class="note"><b>Redress groups.</b> Armed forces and police: capital = pension × 240, inherited. Teachers and Indigenous peoples: +CLP 400,000 a month (CLP 96 million), inherited. Nine forgotten groups: top-up to the floor, inherited.</div>
+<div class="note"><b>Bonuses as capital.</b> Winter Bonus: CLP 81,257 ÷ 12 × 240 = CLP 1.6 million for every AFJ retiree. Child Bonus: CLP 970,200 per child. Both are added to the fund on entry and are inherited.</div>
+<div class="note"><b>×1.34 strengthening.</b> The first generation receives an extra 34% on the AFJ contribution, credited over ten years. It does not change the pension; it is family capital.</div>
+<div class="note"><b>The 45/30/25 rule.</b> Of every CLP 100 in the fund: 45 for credit (B1), 30 to make up for pension gaps (B2) and 25 as a reserve (B3). The pension is adjusted every year by CPI.</div>`,
+ foot:'v7.28 · Danilo Daneri Solano · Santiago, Chile, 2026 · Assistance: Claude (Anthropic) · Debate is welcome. The evidence folder is open. · contacto@modelorentista.cl'
+}};
+const SC=[{res:177.8,roj:0,ing:124.4},{res:163.0,roj:0,ing:106.1},{res:58.3,roj:0,ing:93.8}];
+let L=(new URLSearchParams(location.search).get('lang')==='en'||location.hash==='#en')?'en':'es';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const F={
+ p:v=>L==='es'?'$'+Math.round(v).toLocaleString('es-CL'):'CLP '+Math.round(v).toLocaleString('en-US'),
+ m:v=>L==='es'?'$'+(v/1e6).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})+' millones':'CLP '+(v/1e6).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' million',
+ b:v=>(L==='es'?'$':'')+v.toLocaleString(L==='es'?'es-CL':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1})
+};
+const st={grupo:'civil',modo:'pension',monto:550000,edad75:false,hijos:0};
+function rangeFor(){ if(st.grupo!=='uniformado'&&st.modo==='capital') return [0,400000000,500000]; return [0,3000000,5000]; }
+function applyLang(){
+ document.documentElement.lang=L; const t=T[L];
+ $$('[data-i]').forEach(e=>{const v=t[e.dataset.i]; if(typeof v==='string') e.innerHTML=v;});
+ $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ $('#lnkHome').href=L==='es'?'https://modelorentista.cl/':'https://modelorentista.cl/en/';
+ $('#lnkIntro').href=L==='es'?'introduccion.html':'https://modelorentista.cl/en/material/The_Rentista_Model_Introduction.docx';
+ $('#forBody').innerHTML=t.forBody;
+ renderStatic(); render();
+}
+function renderStatic(){
+ const t=T[L];
+ let h=`<tr><th>${t.thGrupo}</th><th class="r">${t.thPers}</th><th class="r">${t.thPorP}</th><th class="r">${t.thTot}</th></tr>`;
+ t.grupos.forEach(g=>h+=`<tr><td>${g[0]}</td><td class="r">${g[1]}</td><td class="r">${g[2]}</td><td class="r">${F.b(g[3])}</td></tr>`);
+ h+=`<tr class="tot"><td>${t.gTot}</td><td></td><td></td><td class="r">${F.b(204.0)}</td></tr><tr><td>${t.gProp}</td><td class="r">625${L==='es'?'.':','}204</td><td></td><td class="r">${F.b(45.6)}</td></tr>`;
+ $('#tGrupos').innerHTML=h;
+ $('#scen').innerHTML=SC.map((s,i)=>`<div class="card ${i==0?'v':i==1?'g':''}"><div class="k">${t.escN[i]}</div><div class="s" style="margin:4px 0 10px">${t.escD[i]}</div><div class="k">${t.kRes}</div><div class="n">${F.b(s.res)} ${L==='es'?'bill.':'tn'}</div><div class="s"><span class="dot"></span>${t.kRoj}: <b>${s.roj}</b> · ${t.kApo}: <b>${t.noReq}</b></div><div class="s">${t.kIng}: <b>${F.b(s.ing).replace('$','$')}</b></div></div>`).join('');
+ let f=`<tr><th></th><th class="r">${L==='es'?'$ bill.':'CLP tn'}</th></tr>`;
+ t.fis.forEach(r=>f+=`<tr><td>${r[0]}</td><td class="r" style="color:${r[1]<0?'var(--red)':'var(--green)'}">${r[1]>0?'+':'−'}${F.b(Math.abs(r[1])).replace('$','')}</td></tr>`);
+ t.fisC.forEach(r=>f+=`<tr class="tot"><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`);
+ $('#tFis').innerHTML=f;
+ $('#tEst').innerHTML=`<tr><th>${t.thPrueba}</th><th>${t.thRes}</th></tr>`+t.est.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+}
+function render(){
+ const t=T[L], o=calcular(st);
+ $('#gHint').innerHTML=t.gHint[st.grupo];
+ $('#modoBox').style.display=st.grupo==='uniformado'?'none':'';
+ $('#edadBox').style.display=st.grupo==='uniformado'?'none':'';
+ $$('#modo button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.modo));
+ $$('#edad button').forEach(b=>b.classList.toggle('on',(b.dataset.e==='1')===st.edad75));
+ const uni=st.grupo==='uniformado', cap=!uni&&st.modo==='capital';
+ $('#montoLbl').textContent=uni?t.montoUnif:cap?t.montoCap:t.montoPen;
+ $('#montoHint').textContent=(uni?t.hintUnif:cap?t.hintCap:t.hintPen)+' '+F.p(st.monto);
+ const [mn,mx,stp]=rangeFor(); const r=$('#montoR'); r.min=mn; r.max=mx; r.step=stp; r.value=Math.min(st.monto,mx);
+ if(document.activeElement!==$('#monto')) $('#monto').value=Math.round(st.monto);
+ $('#vHoy').textContent=F.p(o.hoy); $('#sHoy').textContent=t.sHoy(o);
+ $('#vMod').textContent=F.p(o.modelo); $('#sMod').textContent=t.sMod(o);
+ $('#vDif').textContent=(o.dif>=0?'+':'−')+F.p(Math.abs(o.dif));
+ $('#vFam').textContent=F.m(o.herencia); $('#tFam').textContent=t.tFam(o,F);
+ const mx2=Math.max(o.hoy,o.modelo,1);
+ $('#bars').innerHTML=[[t.bHoy,o.hoy,'var(--blue)'],[t.bMod,o.modelo,'var(--gold)']].map(b=>`<div class="bar"><span>${b[0]}</span><div class="tr"><div class="fl" style="width:${(b[1]/mx2*100).toFixed(1)}%;background:${b[2]}"></div></div><span class="v">${F.p(b[1])}</span></div>`).join('');
+ const rows=[];
+ if(o.tipo==='uniformado') rows.push([t.rUnif,o.base,o.aporteHered,t.dHer]);
+ else{
+  rows.push([t.rPropio,o.propioMes,o.propio,t.dHer]);
+  if(o.tipo==='profesor') rows.push([t.rProf,400000,o.aporteHered,t.dHer]);
+  if(o.tipo==='bajo') rows.push([t.rBajo,o.afjMes-o.propioMes-R.BINV_MES-o.bhijoMes,o.aporteHered,t.dHer]);
+  if(o.tipo==='sobre') rows.push([t.rTramo(F.p(o.tramo)),o.tramo,o.aporteVuelve,t.dVuelve]);
+ }
+ rows.push([t.rBinv,R.BINV_MES,o.binvCap,t.dHer]);
+ if(o.bhijoCap) rows.push([t.rBhijo,o.bhijoMes,o.bhijoCap,t.dHer]);
+ if(o.pgu) rows.push([t.rPgu,o.pgu,null,t.dEstado]);
+ let h=`<tr><th>${t.thConcepto}</th><th class="r">${t.thMes}</th><th class="r">${t.thCap}</th><th>${t.thDest}</th></tr>`;
+ rows.forEach(r=>h+=`<tr><td>${r[0]}</td><td class="r">${F.p(r[1])}</td><td class="r">${r[2]==null?'—':F.m(r[2])}</td><td>${r[3]}</td></tr>`);
+ h+=`<tr class="tot"><td>${t.rTot}</td><td class="r">${F.p(o.modelo)}</td><td></td><td></td></tr>`;
+ h+=`<tr><td>${t.rFort}</td><td class="r">—</td><td class="r">${F.m(o.fort)}</td><td>${t.dFort}</td></tr>`;
+ $('#tDes').innerHTML=h;
+ const c=t.caso[o.tipo]; $('#nCaso').innerHTML=typeof c==='function'?c(o,F):c;
+}
+$('#grupo').addEventListener('change',e=>{st.grupo=e.target.value; if(st.grupo==='uniformado'){st.modo='pension'; if(st.monto<300000) st.monto=1000000;} render();});
+$$('#modo button').forEach(b=>b.addEventListener('click',()=>{if(st.modo===b.dataset.m)return; st.modo=b.dataset.m; st.monto=st.modo==='capital'?Math.round(st.monto*R.FACTOR_RV/100000)*100000:Math.round(st.monto/R.FACTOR_RV/1000)*1000; render();}));
+$$('#edad button').forEach(b=>b.addEventListener('click',()=>{st.edad75=b.dataset.e==='1'; render();}));
+$('#monto').addEventListener('input',e=>{st.monto=Math.max(0,+e.target.value||0); render();});
+$('#montoR').addEventListener('input',e=>{st.monto=+e.target.value; $('#monto').value=st.monto; render();});
+$('#hijos').addEventListener('input',e=>{st.hijos=Math.max(0,Math.min(15,+e.target.value||0)); render();});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));}));
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l; applyLang(); history.replaceState(null,'',L==='en'?'?lang=en':location.pathname);}));
+applyLang();
+
+</script>
+</body>
+</html>
